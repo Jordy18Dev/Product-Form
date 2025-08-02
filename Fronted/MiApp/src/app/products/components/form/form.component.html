@@ -1,0 +1,82 @@
+
+<form (ngSubmit)="onSubmit()" #productForm="ngForm">
+    <div>
+        <input  
+        class="form-control my-2" 
+        placeholder="Name" 
+        name="name" 
+        [(ngModel)]="product.name"
+        #name="ngModel"
+        required
+        minlength="5">
+    </div>
+        <div *ngIf="name.invalid && (name.dirty || name.touched)" class="alert alert-danger">
+          <div *ngIf="name.errors!['required']">
+            Nombre requerido! 
+          </div>  
+
+          <div *ngIf="name.errors!['minlength']">
+            Nombre debe tener al menos 5 caracteres!
+          </div>
+
+        </div>
+    <div>
+        <input  
+        class="form-control my-2" 
+        placeholder="Description" 
+        name="description" 
+        [(ngModel)]="product.description"
+        #description="ngModel"
+        required>
+        
+    </div>
+    <div *ngIf="description.invalid && (description.dirty || description.touched)" class="alert alert-danger">
+        @if (description.errors!['required']) {
+        <div >
+            description requerido! 
+        </div>  
+        }
+
+      </div>
+    <div>
+        <input  
+        class="form-control my-2" 
+        placeholder="Price" 
+        name="price" 
+        [(ngModel)]="product.price"
+        #price="ngModel"
+        required 
+        min="5">
+    </div>
+    <div *ngIf="price.invalid && (price.dirty || price.touched)" class="alert alert-danger">
+        
+        @if(price.errors!['required']){
+            <div>
+                price requerido! 
+            </div>  
+        }
+
+        @if(price.errors!['min']){
+            <div>
+                El precio debe ser mayor a 5!
+            </div>
+        }
+      </div>
+   
+<div>
+    <button 
+    [disabled]="!productForm.form.valid"
+    type="submit" 
+    class="btn btn-primary my-2">{{product.id>0? 
+    'Editar':'Create'}}
+    </button>
+
+    <button 
+    type="button" 
+    class="btn btn-success my-2 mx-3" 
+    (click)="clean()">clean
+    </button>
+</div>  
+
+
+</form>
